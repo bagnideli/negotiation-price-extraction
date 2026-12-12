@@ -1,0 +1,40 @@
+[project]
+name = "negotiation-price-extraction"
+version = "0.1.0"
+description = "Extract buyer price offers from Russian negotiation dialogues"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "joblib==1.5.3",
+    "numpy==2.3.5",
+    "pandas==2.2.3",
+    "scikit-learn==1.8.0",
+]
+
+[project.optional-dependencies]
+encoder = [
+    "torch==2.11.0",
+    "transformers==4.57.6",
+]
+
+generative = [
+    "torch==2.11.0",
+    "transformers==4.57.6",
+    "peft==0.18.1",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
