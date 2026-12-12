@@ -23,3 +23,6 @@ checkpoints/
 build/
 dist/
 *.egg-info/
+
+# Локальный скрипт проверки проекта
+verify_project.py
